@@ -5,7 +5,7 @@ class ProfilScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Mon profil'), centerTitle: true, backgroundColor: Colors.transparent),
+        appBar: AppBar(title: const Text('Mon profil')),
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           child: Column(children: [

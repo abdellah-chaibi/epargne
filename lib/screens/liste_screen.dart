@@ -20,7 +20,7 @@ class ListeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Opérations'), centerTitle: true, backgroundColor: Colors.transparent),
+        appBar: AppBar(title: const Text('Opérations')),
         body: ListView.builder(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           itemCount: _operations.length,
