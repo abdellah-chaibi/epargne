@@ -17,7 +17,7 @@ class EpargneApp extends StatelessWidget {
           scaffoldBackgroundColor: const Color(0xfff5f8f7),
           appBarTheme: const AppBarTheme(elevation: 0, scrolledUnderElevation: 0, backgroundColor: Colors.transparent, surfaceTintColor: Colors.transparent, centerTitle: false, titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Color(0xff14201d))),
           cardTheme: CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
-          navigationBarTheme: NavigationBarThemeData(height: 72, elevation: 3, backgroundColor: Colors.white, indicatorColor: const Color(0xff176b5d).withValues(alpha: .14), labelTextStyle: WidgetStateProperty.all(const TextStyle(fontWeight: FontWeight.w600))),
+          bottomNavigationBarTheme: const BottomNavigationBarThemeData(elevation: 3, backgroundColor: Colors.white, selectedItemColor: Color(0xff176b5d), unselectedItemColor: Color(0xff60736e), selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600), unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w600)),
           filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(0, 52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: const TextStyle(fontWeight: FontWeight.w700))),
           outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52), side: const BorderSide(color: Color(0xffc8d8d3)), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)), textStyle: const TextStyle(fontWeight: FontWeight.w700))),
           inputDecorationTheme: InputDecorationTheme(filled: true, fillColor: Colors.white, contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17), border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none), enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xffdce8e4))), focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: Color(0xff176b5d), width: 2))),
@@ -33,10 +33,10 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) => Scaffold(
         body: IndexedStack(index: _currentIndex, children: _screens),
-        bottomNavigationBar: NavigationBar(selectedIndex: _currentIndex, onDestinationSelected: (index) => setState(() => _currentIndex = index), destinations: const [
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profil'),
-          NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calcul'),
-          NavigationDestination(icon: Icon(Icons.receipt_long_outlined), selectedIcon: Icon(Icons.receipt_long), label: 'Opérations'),
+        bottomNavigationBar: BottomNavigationBar(currentIndex: _currentIndex, onTap: (index) => setState(() => _currentIndex = index), items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.person_outline), activeIcon: Icon(Icons.person), label: 'Profil'),
+          BottomNavigationBarItem(icon: Icon(Icons.calculate_outlined), activeIcon: Icon(Icons.calculate), label: 'Calcul'),
+          BottomNavigationBarItem(icon: Icon(Icons.receipt_long_outlined), activeIcon: Icon(Icons.receipt_long), label: 'Opérations'),
         ]),
       );
 }

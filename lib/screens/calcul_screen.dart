@@ -22,7 +22,7 @@ class _CalculScreenState extends State<CalculScreen> {
     final duree = int.tryParse(_dureeController.text.trim());
     setState(() {
       _errorMessage = null; _interets = null; _montantFinal = null;
-      if (capital == null || taux == null || duree == null) { _errorMessage = 'Veuillez remplir tous les champs avec des nombres valides.'; }
+      if (capital == null || taux == null || duree == null || !capital.isFinite || !taux.isFinite) { _errorMessage = 'Veuillez remplir tous les champs avec des nombres valides.'; }
       else if (capital <= 0) { _errorMessage = 'Le capital doit être supérieur à 0 DH.'; }
       else if (taux < 0 || taux > 100) { _errorMessage = 'Le taux doit être compris entre 0 et 100 %.'; }
       else if (duree <= 0) { _errorMessage = 'La durée doit être supérieure à 0 mois.'; }
@@ -42,7 +42,7 @@ class _CalculScreenState extends State<CalculScreen> {
           Text('Obtenez une estimation simple de vos intérêts.', style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 22),
           Card(child: Padding(padding: const EdgeInsets.all(18), child: Column(children: [
-            _numberField(_capitalController, 'Capital initial', 'Ex. 10 000', Icons.account_balance_wallet_outlined, decimal: true),
+            _numberField(_capitalController, 'Capital initial', 'Ex. 10 000', Icons.account_balance_wallet_outlined, decimal: true, suffix: 'DH'),
             const SizedBox(height: 14),
             _numberField(_tauxController, 'Taux annuel', 'Ex. 3', Icons.percent, decimal: true, suffix: '%'),
             const SizedBox(height: 14),
@@ -51,7 +51,7 @@ class _CalculScreenState extends State<CalculScreen> {
           const SizedBox(height: 16),
           LayoutBuilder(builder: (context, constraints) {
             final calculate = FilledButton.icon(onPressed: _calculer, icon: const Icon(Icons.calculate_outlined), label: const Text('Calculer'));
-            final clear = OutlinedButton.icon(onPressed: _effacer, icon: const Icon(Icons.refresh), label: const Text('Réinitialiser'));
+            final clear = OutlinedButton.icon(onPressed: _effacer, icon: const Icon(Icons.refresh), label: const Text('Effacer'));
             return constraints.maxWidth < 380 ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [calculate, const SizedBox(height: 10), clear]) : Row(children: [Expanded(child: calculate), const SizedBox(width: 12), Expanded(child: clear)]);
           }),
           if (_errorMessage != null) ...[const SizedBox(height: 18), _message(Icons.error_outline, _errorMessage!, Theme.of(context).colorScheme.errorContainer, Theme.of(context).colorScheme.onErrorContainer)],

@@ -9,7 +9,10 @@ class ProfilScreen extends StatelessWidget {
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           child: Column(children: [
-            const CircleAvatar(radius: 62, backgroundImage: AssetImage('assets/profil.png')),
+            const CircleAvatar(
+              radius: 62,
+              backgroundImage: NetworkImage('https://i.pravatar.cc/250?img=12'),
+            ),
             const SizedBox(height: 16),
             Text('Abdellah CHAIBI', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
